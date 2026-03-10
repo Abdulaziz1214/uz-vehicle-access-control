@@ -8,6 +8,7 @@ const currentFilePath = fileURLToPath(import.meta.url);
 const currentDir = path.dirname(currentFilePath);
 const envCandidates = [
   path.resolve(process.cwd(), '.env'),
+  path.resolve(process.cwd(), '../.env'),
   path.resolve(currentDir, '../../../.env'),
   path.resolve(currentDir, '../../../../.env')
 ];
@@ -17,7 +18,8 @@ dotenv.config({
 });
 
 const envSchema = z.object({
-  SERVER_PORT: z.coerce.number().default(4000),
+  PORT: z.coerce.number().optional(),
+  SERVER_PORT: z.coerce.number().optional(),
   CLIENT_ORIGIN: z.string().default('http://localhost:5173'),
   DATABASE_PATH: z.string().default('./server/data/access-control.sqlite'),
   ADMIN_PASSWORD: z.string().min(4),
@@ -27,4 +29,9 @@ const envSchema = z.object({
     .transform((value) => value === 'true')
 });
 
-export const env = envSchema.parse(process.env);
+const parsedEnv = envSchema.parse(process.env);
+
+export const env = {
+  ...parsedEnv,
+  SERVER_PORT: parsedEnv.PORT ?? parsedEnv.SERVER_PORT ?? 4000
+};

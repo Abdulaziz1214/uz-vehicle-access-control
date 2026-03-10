@@ -78,7 +78,10 @@ npm run dev
 ```bash
 npm run build
 npm run test
+npm start
 ```
+
+`npm start` runs the production server, which serves the built frontend and the API from one origin.
 
 ## REST API
 
@@ -93,6 +96,8 @@ npm run test
 
 See `.env.example`.
 
+For managed hosts like Render, set `ADMIN_PASSWORD` in the dashboard. The app also supports host-provided `PORT`.
+
 ## Seed Data
 
 When `SEED_BLOCKED_PLATES=true`, the server seeds example blocked plates if the table is empty.
@@ -104,3 +109,4 @@ When `SEED_BLOCKED_PLATES=true`, the server seeds example blocked plates if the 
 - The client performs camera OCR locally to keep scanning responsive and avoid uploading continuous frames.
 - Admin upload OCR goes through the backend to keep file handling and future auditability centralized.
 - SQLite initializes automatically on first start and creates the `blocked_plates` table if needed.
+- In production, the Express server serves the Vite build from `client/dist`, so the app can run as a single web service.

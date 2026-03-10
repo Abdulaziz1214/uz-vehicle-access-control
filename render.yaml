@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: uz-vehicle-access-control
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SEED_BLOCKED_PLATES
+        value: "true"
